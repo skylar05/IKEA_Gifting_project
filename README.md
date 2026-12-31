@@ -62,6 +62,33 @@ flowchart LR
 
 ## Dashboard
 
+A three-page walkthrough of the actual Power BI report, presented as a visual story: **navigate → understand the business → explore customer segments**. The analytical screenshots use **All** for every slicer. Click an image to view it at full size.
+
+### 01 · Home
+
+**Start with the business story.** The landing page connects the Business Overview and RFM Analysis views and explains the customer metrics used throughout the report.
+
+[![Actual Power BI Home page with navigation cards and key metrics glossary](Images/dashboard-home.png)](Images/dashboard-home.png)
+
+### 02 · Business Overview
+
+**See performance at a glance.** The unfiltered report displays **5,881 customers**, **$17.37M total revenue**, **50.86% inactivity-based churn**, and **$2,954 average customer value**, as formatted in the dashboard.
+
+[![Actual Power BI Business Overview with customer KPIs, segment revenue, retention breakdown, and monthly, quarterly, and yearly revenue charts](Images/dashboard-business-overview.png)](Images/dashboard-business-overview.png)
+
+Compare segment revenue and retention status, then explore the monthly, quarterly, and yearly views. The revenue/customer toggle supports two perspectives on the business.
+
+### 03 · RFM Analysis
+
+**Turn customer behavior into segment-level insight.** The report shows all six segments, their customer counts, revenue, and average R/F/M scores, alongside customer value comparisons and the displayed churn time views.
+
+[![Actual Power BI RFM Analysis with six customer segments, RFM scores, average customer value, and churn charts](Images/dashboard-rfm-analysis.png)](Images/dashboard-rfm-analysis.png)
+
+In this view, **Champions include 1,291 customers and $11,836,648 in revenue**. Use the segment and country views to compare customer value. RFM membership and the inactivity flag are calculated at the fixed snapshot date described in [Methodology](#methodology).
+
+### Report Details
+
+
 The interactive report is available as [IKEA Customer Analytics.pbix](IKEA%20Customer%20Analytics.pbix). Download it and open it in **Power BI Desktop**; GitHub does not provide an interactive PBIX preview.
 
 | Page | What it shows |
