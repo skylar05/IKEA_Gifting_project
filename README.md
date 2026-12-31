@@ -1,136 +1,210 @@
-# IKEA Gifting: Customer Analytics and RFM Segmentation
+<div align="center">
+  <img src="Images/IKEA%20Logo.png" alt="IKEA Gifting educational project logo" width="180" />
+  <h1>IKEA Gifting</h1>
+  <h3>Customer Analytics &amp; RFM Segmentation</h3>
+  <p>From retail transactions to customer insights with SQL, Python, and Power BI.</p>
+  <p>
+    <img src="https://img.shields.io/badge/SQL-Server-CC2927?style=flat-square" alt="SQL Server" />
+    <img src="https://img.shields.io/badge/Python-pandas-3776AB?style=flat-square" alt="Python and pandas" />
+    <img src="https://img.shields.io/badge/Power_BI-DAX-F2C811?style=flat-square" alt="Power BI and DAX" />
+    <img src="https://img.shields.io/badge/Project-Educational-0058A3?style=flat-square" alt="Educational portfolio project" />
+  </p>
+  <p>
+    <a href="#overview">Overview</a> ·
+    <a href="#dashboard">Dashboard</a> ·
+    <a href="#quick-start">Quick Start</a> ·
+    <a href="#project-files">Project Files</a> ·
+    <a href="#methodology">Methodology</a> ·
+    <a href="#credits-and-data-source">Credits</a>
+  </p>
+  <p>
+    <a href="IKEA%20Customer%20Analytics.pbix"><b>Open Power BI Report</b></a> ·
+    <a href="RFM_segmentation.ipynb"><b>Explore the Notebook</b></a> ·
+    <a href="IKEA%20Gifting%20BRD.pdf"><b>Read the Business Requirements</b></a>
+  </p>
+</div>
 
-*An end to end data analytics project using SQL, Python, and Power BI*
+> [!NOTE]
+> **Educational case study.** IKEA Gifting is a fictional business used for a portfolio project. It is not affiliated with or endorsed by IKEA. The data and metrics describe a public retail dataset, not IKEA's business performance. Visual branding is used for educational design and storytelling.
 
-**Author:** Mansi Goel | YouTube: [Mansi G.](https://www.youtube.com/@Mansi.goel.offical) | Analytics Engineer
+## Overview
 
----
+This project follows an analytics workflow for a fictional UK gifting and home decor retailer: define the business questions, clean transaction data in SQL, segment customers in Python, and explore the results in Power BI.
 
-## Disclaimer
+The business objective is to understand **who drives customer value, who may be lapsing, and where retention efforts should focus**.
 
-**IKEA Gifting** is a fictional company name created for this educational portfolio project. It is not affiliated with, endorsed by, or representative of the real IKEA corporation in any way. All financial figures, customer counts, and business metrics shown in this project are derived entirely from a public, anonymized transactional dataset and do not reflect any real company's actual performance. The IKEA visual branding used in the dashboard is for design and storytelling purposes only.
+| Business question | Analytical approach |
+| --- | --- |
+| Which customers contribute the most value? | RFM scores, segment revenue, and average customer value |
+| Which customers have become inactive? | Recency measured against a fixed snapshot and a 90-day inactivity rule |
+| How do sales and customers vary over time? | Monthly, quarterly, and yearly dashboard views |
+| How do markets and segments differ? | Country, segment, and churn-status filters |
 
----
+### At a glance
 
-## Project Overview
+| Cleaned rows loaded in the saved notebook | Customer segments | Inactivity rule | Report pages |
+| :---: | :---: | :---: | :---: |
+| **1,033,036** | **6** | **Recency > 90 days** | **3** |
 
-This project simulates a real world analytics engagement for a fictional UK based gifting and home decor ecommerce brand, **IKEA Gifting**. The goal was to take raw, messy transactional data all the way through to a decision ready business intelligence dashboard, using the same workflow a data analyst would follow inside a real company: define the business problem first, clean and validate the data in SQL, build the analytical logic in Python, and deliver the insight through an interactive Power BI report.
+The row count comes from the notebook's saved import output, before its customer and quantity filters. It is a transaction-row count, not a customer count.
 
-Built as part of a public tutorial series to teach **SQL, Python, and Power BI together as one connected skillset**, rather than as three isolated topics.
+## Workflow
 
----
 
-## My Thinking Process
+~~~mermaid
+flowchart LR
+    A[Business requirements] --> B[SQL cleaning and validation]
+    B --> C[Cleaned CSV]
+    C --> D[Python RFM segmentation]
+    D --> E[Excel export]
+    E --> F[Power BI report]
+~~~
 
-Most portfolio projects start with a dataset and work backward to a question. I reversed that. I started by writing a **Business Requirements Document** before touching any data, forcing myself to define exactly what business decision this analysis needed to support. Every technical step after that traces back to one of the questions in that document.
+## Dashboard
 
-I also deliberately chose a dataset that's less commonly used in existing tutorials (Online Retail II instead of the more saturated Olist dataset), and chose to genuinely clean the data rather than use a pre cleaned version, so this project includes real data quality problems: mixed date formats, invalid row types, duplicate transactions, and missing customer identifiers. Solving these is a large part of what this project actually demonstrates.
+The interactive report is available as [IKEA Customer Analytics.pbix](IKEA%20Customer%20Analytics.pbix). Download it and open it in **Power BI Desktop**; GitHub does not provide an interactive PBIX preview.
 
----
+| Page | What it shows |
+| --- | --- |
+| **Home** | Navigation and definitions of Recency, Frequency, Monetary value, and churn |
+| **Business Overview** | Customer and revenue KPIs, churn, average customer value, segment breakdowns, and time trends |
+| **RFM Analysis** | Segment performance, customer counts, revenue, average R/F/M scores, and customer value comparisons |
 
-## Business Problem
+The report supports country, time, segment, and churn-status exploration. Its blue and yellow design assets are included in [Images](Images/) and [IKEA Project Theme.json](IKEA%20Project%20Theme.json).
 
-The business wants to identify its most valuable customers and reduce churn among customers who are at risk of leaving. Leadership currently has no structured view of customer value, so retention efforts are reactive instead of targeted.
+<details>
+<summary><b>View the included report layout assets</b></summary>
 
-## Business Questions Answered
+These PNG files are background templates for the Power BI pages. Charts, measures, and filters are supplied by the PBIX report.
 
-- Who are our most valuable customers, and how much revenue do they actually contribute?
-- Which customers have gone quiet and are at risk of churning?
-- How does customer value and retention trend across time, by month, quarter, and year?
-- How does customer value and churn differ across geographic markets?
-- What specific, concrete actions should the business take for each customer segment?
+**Business Overview layout**
 
-## Key Findings
+![Business Overview background template](Images/IKEA%20Overview%20Page.png)
 
-- **Champions** represent roughly 22% of the customer base but generate close to **68% of total revenue** — a clear 80/20 concentration.
-- Overall churn sits at **50.86%** (90 day inactivity threshold), indicating retention is a significant, not marginal, business risk.
-- Average customer value varies sharply by segment, from a few hundred for Lost customers to several thousand for Champions.
-- Revenue shows clear seasonal spikes in Q4, consistent with a gifting focused product category.
+**RFM Analysis layout**
 
----
+![RFM Analysis background template](Images/IKEA%20RFM.png)
 
-## Data Source
+</details>
 
-**Online Retail II**, UCI Machine Learning Repository, donated by Daqing Chen. A real, anonymized transactional dataset from a UK based, non store online retailer selling all occasion gift ware, covering December 2009 to December 2011. 1,067,371 raw transaction rows across two sheets. Licensed under Creative Commons Attribution 4.0 International.
+<details>
+<summary><b>Reference findings from the original project write-up</b></summary>
 
-## Tools and Tech Stack
+The original tutorial documentation reports the following findings. These are reference results; refresh the report and check its filters before quoting them for a reproduced run.
 
-| Tool | Purpose in this project |
-|---|---|
-| SQL Server / SSMS | Data import, cleaning, deduplication, and exploratory querying on the full 1M+ row dataset |
-| Python (pandas) | RFM calculation, customer scoring, segmentation logic, and churn flagging |
-| Jupyter Notebook | Interactive development environment for the Python analysis |
-| Power BI Desktop | Three page interactive dashboard: executive summary and RFM deep dive |
-| DAX | Measures for customer counts, revenue totals, and average customer value |
+- Champions account for roughly **22% of customers** and close to **68% of revenue**.
+- The reported overall inactivity-based churn rate is **50.86%**.
+- Average customer value differs substantially between Lost customers and Champions.
+- Revenue has seasonal peaks in Q4.
 
-## Core Concepts Demonstrated
+Possible business responses include protecting high-value relationships, prioritizing reactivation for At Risk customers, and planning campaigns around seasonal demand. These are suggested actions, not measured campaign outcomes.
 
-- **RFM Analysis** — scoring customers on Recency, Frequency, and Monetary value to quantify customer worth on a comparable scale
-- **Customer Segmentation** — translating raw RFM scores into business meaningful groups (Champions, Loyal, At Risk, New, Needs Attention, Lost)
-- **Churn Definition and Flagging** — applying a fixed inactivity threshold to identify customers at risk of lapsing
-- **Data Quality Handling** — resolving mixed date formats, invalid type conversions, and duplicate detection using SQL window functions
-- **Dimensional Modeling for BI** — structuring a single unified table so multiple report pages can share one clean source without manual relationships
-- **Interactive BI Design** — slicers, bookmark based toggles, and a multi page navigation structure inside Power BI
+</details>
 
----
+## Quick Start
 
-## Project Workflow
+### 1. Explore the existing report
 
-**Step 1 — Business Requirements Document.** Defined scope, business questions, key definitions, and success criteria before any data work began.
+1. Download this repository using **Code → Download ZIP**, or clone it:
 
-**Step 2 — SQL, Data Cleaning and Exploration.** Imported both raw sheets into SQL Server, corrected data types, resolved a mixed date format issue affecting over half the dataset, removed 32,907 exact duplicate rows, and validated row counts at every step against the published UCI total.
+   ~~~bash
+   git clone https://github.com/skylar05/IKEA_Gifting_project.git
+   cd IKEA_Gifting_project
+   ~~~
 
-**Step 3 — Python, RFM Segmentation.** Loaded the cleaned data into pandas, calculated Recency, Frequency, and Monetary value per customer, scored each customer on a 1 to 5 scale per dimension, and assigned each of the 5,881 customers to one of six segments. Added a 90 day churn flag.
+2. Open [IKEA Customer Analytics.pbix](IKEA%20Customer%20Analytics.pbix) in Power BI Desktop.
+3. To refresh it, update the source path for [EcommerceDashboardData.xlsx](EcommerceDashboardData.xlsx) to your local copy in Power Query / Data source settings, then refresh.
 
-**Step 4 — Power BI, Dashboard Build.** Merged the segmentation results back onto transaction level data to create a single analysis ready table, then built a three page report.
+### 2. Reproduce the Python analysis
 
----
+Install Python with pandas, an Excel writer, and a notebook environment:
 
-## Dashboard Structure
+~~~bash
+python -m pip install pandas openpyxl jupyterlab
+python -m jupyterlab
+~~~
 
-**Page 1 — Home:** project title, navigation to the two report pages, and a glossary defining Recency, Frequency, Monetary, and Churned %.
+1. Extract [Retail Cleaned.zip](Retail%20Cleaned.zip) and place **Retail Cleaned.csv** beside [RFM_segmentation.ipynb](RFM_segmentation.ipynb), or update the notebook's input path.
+2. Open the notebook and run the cells in order. It reads a headerless CSV with **10 columns**:
 
-**Page 2 — Business Overview:** total customers, total revenue, churn %, and average customer value as headline KPIs, with a revenue/customer toggle, segment breakdowns, and month/quarter/year trend views. Filterable by month, quarter, year, country, segment, and churn status.
+   ~~~text
+   Invoice, StockCode, Description, Quantity, InvoiceDate,
+   Price, Customer_ID, Country, SourceSheet, RowNum
+   ~~~
 
-**Page 3 — RFM Analysis:** a segment performance summary table showing customer count, revenue, and average R/F/M score per segment, average customer value by segment, and churn % trended over time.
+3. The final cell writes **EcommerceDashboardData.xlsx** in the working directory. It replaces a file with the same name, so use a separate working copy if you want to retain the supplied export.
+4. Refresh the Power BI report against the generated Excel file.
 
----
+### 3. Rebuild the SQL cleaning stage
 
-## Sample SQL: Handling Mixed Date Formats
+Use the raw data in [IKEA Gifting Dataset](IKEA%20Gifting%20Dataset/IKEA%20Gifting%20Dataset/) or the original UCI dataset, then follow [Retail queries.sql](Retail%20queries.sql) in SQL Server / SSMS. Match your imported table names to those used in the script, review its validation queries, and export the cleaned data in the notebook's expected column order above.
 
-```sql
-SELECT
-    Invoice, StockCode, Description, Quantity,
-    COALESCE(
-        TRY_CONVERT(datetime2, InvoiceDate, 120),
-        TRY_CONVERT(datetime2, InvoiceDate, 105)
-    ) AS InvoiceDate,
-    TRY_CONVERT(decimal(10,2), Price) AS Price,
-    Customer_ID, Country
-INTO dbo.RetailCombined
-FROM dbo.[Year 2009-2010];
-```
+## Project Files
 
-## Sample Python: RFM Scoring
+| File or directory | Purpose |
+| --- | --- |
+| [IKEA Gifting BRD.pdf](IKEA%20Gifting%20BRD.pdf) / [DOCX](IKEA%20Gifting%20BRD.docx) | Business questions, scope, and requirements |
+| [Retail queries.sql](Retail%20queries.sql) | SQL cleaning, validation, and exploration |
+| [Retail Cleaned.zip](Retail%20Cleaned.zip) | Cleaned data archive for the notebook |
+| [RFM_segmentation.ipynb](RFM_segmentation.ipynb) | Customer aggregation, scoring, segmentation, and Excel export |
+| [EcommerceDashboardData.xlsx](EcommerceDashboardData.xlsx) | Transaction data enriched with customer-level RFM attributes |
+| [IKEA Customer Analytics.pbix](IKEA%20Customer%20Analytics.pbix) | Interactive Power BI report |
+| [IKEA Project Theme.json](IKEA%20Project%20Theme.json) | Power BI visual theme |
+| [Images/](Images/) | Logo and dashboard background templates |
+| [IKEA Gifting Dataset/](IKEA%20Gifting%20Dataset/IKEA%20Gifting%20Dataset/) | Source dataset files |
 
-```python
-rfm['R_Score'] = pd.qcut(rfm['Recency'], 5, labels=[5, 4, 3, 2, 1]).astype(int)
-rfm['F_Score'] = pd.qcut(rfm['Frequency'].rank(method='first'), 5, labels=[1, 2, 3, 4, 5]).astype(int)
-rfm['M_Score'] = pd.qcut(rfm['Monetary'], 5, labels=[1, 2, 3, 4, 5]).astype(int)
-```
+## Methodology
 
----
+### RFM definitions
 
-## How to Reproduce This Project
+The notebook uses **2011-12-10** as its fixed snapshot date and keeps rows where the customer identifier is present and quantity is positive.
 
-1. Download the Online Retail II dataset from the UCI Machine Learning Repository
-2. Run the SQL scripts in `01_sql` in order to recreate the cleaned `RetailCleaned` table
-3. Export `RetailCleaned` to CSV and run the notebook in `02_python` to generate the segmented dataset
-4. Open the Power BI file in `03_powerbi` and point it to the exported Excel file to refresh
+| Dimension | Definition | Scoring direction |
+| --- | --- | --- |
+| **Recency** | Days since the customer's latest invoice, relative to the snapshot date | Fewer days → higher score |
+| **Frequency** | Number of distinct invoices per customer | More invoices → higher score |
+| **Monetary** | Sum of Quantity × Price per customer | More value → higher score |
 
----
+Each dimension receives a score from **1 to 5** using pandas quantiles. Frequency uses `rank(method='first')` before quantile scoring to handle repeated invoice counts.
 
-## Connect
+### Segment rules
 
-This project is on my YouTube channel, **Mansi G.**, where I break down real, end to end data analyst projects for freshers and early career professionals. Full build walkthrough video linked above.
+Rules are applied in the following order; the first matching rule determines the segment.
 
+| Segment | Rule | Example retention focus |
+| --- | --- | --- |
+| **Champions** | R ≥ 4, F ≥ 4, M ≥ 4 | Reward and retain valuable relationships |
+| **Loyal** | R ≥ 3, F ≥ 3, after Champions | Encourage repeat purchases |
+| **At Risk** | R ≤ 2, F ≥ 3 | Test targeted reactivation |
+| **New** | R ≥ 4, F ≤ 2 | Support a second purchase |
+| **Needs Attention** | R = 3, F ≤ 2 | Re-engage before inactivity grows |
+| **Lost** | All remaining customers | Evaluate selective win-back efforts |
+
+### Metric interpretation
+
+- **Churn is a rule-based inactivity flag:** `Recency > 90`, not a predictive model or observed cancellation.
+- RFM attributes are calculated once at the snapshot date, then merged onto transaction rows. Time filters do not recalculate historical RFM membership.
+- Use **distinct Customer_ID counts** for customer KPIs. Customer-level Monetary values repeat after the merge; sum the transaction-level **Revenue** field for sales totals.
+- Revenue reflects the notebook's retained positive-quantity transactions. It should not be interpreted as audited net sales after all returns and adjustments.
+
+## Tech Stack
+
+| Tool | Role |
+| --- | --- |
+| **SQL Server / SSMS** | Import, type conversion, cleaning, deduplication, and validation |
+| **Python / pandas** | RFM aggregation, quantile scoring, customer segments, and inactivity flags |
+| **Jupyter Notebook** | Analysis workflow and saved execution output |
+| **openpyxl** | Excel export support for pandas |
+| **Power BI / Power Query / DAX** | Data loading, report measures, filters, and interactive presentation |
+
+## Credits and Data Source
+
+**Repository:** maintained by [skylar05](https://github.com/skylar05).
+
+**Original tutorial and project narrative:** Mansi Goel, [Mansi G. on YouTube](https://www.youtube.com/@Mansi.goel.offical). This repository is an educational implementation; the original tutorial attribution is retained here.
+
+**Dataset:** Online Retail II, UCI Machine Learning Repository, donated by Daqing Chen. The source describes an anonymized UK online retailer selling giftware from December 2009 to December 2011, with 1,067,371 raw transaction rows across two sheets. The original project documentation identifies the dataset license as **CC BY 4.0**; refer to the source dataset's terms when redistributing data. Dataset licensing does not by itself license this repository's code or branding.
+
+<div align="center">
+  <a href="#ikea-gifting">Back to top ↑</a>
+</div>
